@@ -1,0 +1,41 @@
+# Python Development Guidelines
+
+Zawsze postępuj zgodnie z poniższymi zasadami podczas pisania kodu Python:
+
+## 1. Standardy Kodowania i Styl
+- **PEP 8**: Przestrzegaj standardów PEP 8 (formatowanie, wcięcia, nazewnictwo).
+- **Nazewnictwo**: 
+  - Funkcje i zmienne: `snake_case`
+  - Klasy: `PascalCase`
+  - Stałe: `UPPER_SNAKE_CASE`
+- **Typowanie (Type Hints)**: Zawsze dodawaj podpowiedzi typów do sygnatur funkcji (używaj modułu `typing` lub natywnych typów w Python 3.10+).
+  - Przykład: `def get_user(user_id: int) -> User | None:`
+
+## 2. Dokumentacja
+- Każda klasa i publiczna funkcja musi mieć docstring w formacie Google lub Sphinx.
+- Docstring powinien zawierać opis, parametry (`Args`) oraz zwracaną wartość (`Returns`).
+- Unikaj oczywistych komentarzy; komentuj "dlaczego" coś zostało zrobione, a nie "co" robi kod.
+
+## 3. Architektura i Dobre Praktyki
+- **SOLID**: Stosuj zasady projektowania obiektowego.
+- **Dry (Don't Repeat Yourself)**: Wykorzystuj funkcje pomocnicze i klasy bazowe, aby unikać redundancji.
+- **Obsługa błędów**: 
+  - Używaj konkretnych wyjątków (np. `ValueError`, `KeyError`), unikaj ogólnego `except Exception:`.
+  - Stosuj bloki `try-except-finally` tam, gdzie to konieczne dla bezpieczeństwa zasobów.
+- **Zarządzanie zasobami**: Używaj menedżerów kontekstu (`with open(...) as f:`) do operacji na plikach i bazach danych.
+
+## 4. Testowanie
+- Preferuj bibliotekę `pytest` do testów jednostkowych.
+- Każda nowa funkcja logiczna powinna mieć odpowiadający jej test w folderze `tests/`.
+
+## 5. Środowisko i Zależności
+- Używaj `pathlib` zamiast staromodnego `os.path`.
+- Jeśli w projekcie jest plik `requirements.txt` lub `pyproject.toml`, upewnij się, że nowe zależności są tam uwzględnione.
+
+## 6. Specyficzne instrukcje dla Cursora
+- **Czysty kod**: Jeśli widzisz możliwość uproszczenia kodu za pomocą "list comprehensions" lub generatorów, zrób to, ale zachowaj czytelność.
+- **Async**: Jeśli projekt używa `asyncio`, upewnij się, że nowe operacje I/O są asynchroniczne.
+- **Modern Python**: Wykorzystuj nowości z Python 3.10+ (np. `match-case`, f-stringi, operator `|` dla typów).
+
+---
+*Przy każdej zmianie kodu sprawdź, czy nie złamałeś powyższych zasad.*
